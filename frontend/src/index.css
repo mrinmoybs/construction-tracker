@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .animate-slide-in {
+    animation: slideIn 0.3s ease-out;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media print {
+  .no-print,
+  header {
+    display: none !important;
+  }
+  body {
+    background: white;
+    font-size: 11px;
+  }
+  .bg-white {
+    box-shadow: none !important;
+    border: 1px solid #ddd;
+  }
+  .shadow {
+    box-shadow: none !important;
+  }
+  .text-2xl {
+    font-size: 16px !important;
+  }
+  .text-xl {
+    font-size: 14px !important;
+  }
+  .text-lg {
+    font-size: 12px !important;
+  }
+  .text-sm {
+    font-size: 10px !important;
+  }
+  table td,
+  table th {
+    padding: 2px 4px !important;
+  }
+  .p-4 {
+    padding: 6px !important;
+  }
+  .p-5 {
+    padding: 8px !important;
+  }
+  .gap-4 {
+    gap: 6px !important;
+  }
+  .gap-6 {
+    gap: 8px !important;
+  }
+  .mb-6 {
+    margin-bottom: 8px !important;
+  }
+  .mb-3 {
+    margin-bottom: 4px !important;
+  }
+}

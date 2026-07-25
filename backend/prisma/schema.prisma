@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id          Int           @id @default(autoincrement())
+  name        String
+  description String?
+  created_at  DateTime      @default(now())
+  persons     Person[]
+  transactions Transaction[]
+}
+
+model Person {
+  id             Int           @id @default(autoincrement())
+  project_id     Int
+  name           String
+  role           String
+  contact        String?
+  project        Project       @relation(fields: [project_id], references: [id], onDelete: Cascade)
+  transactions   Transaction[] @relation("PersonTransactions")
+  counterparty_transactions Transaction[] @relation("CounterpartyTransactions")
+
+  @@index([project_id])
+}
+
+model Transaction {
+  id                   Int      @id @default(autoincrement())
+  project_id           Int
+  person_id            Int
+  counterparty_person_id Int?
+  type                 String
+  side                 String
+  amount               Float
+  category             String?
+  description          String?
+  date                 DateTime
+  created_at           DateTime @default(now())
+  project              Project  @relation(fields: [project_id], references: [id], onDelete: Cascade)
+  person               Person   @relation("PersonTransactions", fields: [person_id], references: [id])
+  counterparty         Person?  @relation("CounterpartyTransactions", fields: [counterparty_person_id], references: [id])
+
+  @@index([project_id])
+  @@index([person_id])
+}
