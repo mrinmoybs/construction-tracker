@@ -6,6 +6,10 @@ const personRoutes = require("./routes/persons");
 const transactionRoutes = require("./routes/transactions");
 
 const app = express();
+const { execSync } = require("child_process");
+if (process.env.NODE_ENV === "production") {
+  execSync("npx prisma migrate deploy", { stdio: "inherit" });
+}
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
