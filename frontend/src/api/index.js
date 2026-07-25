@@ -1,4 +1,4 @@
-const BASE = import.meta.env.VITE_API_URL || "/api";
+const BASE = "https://sandybrown-lion-525282.hostingersite.com/api";
 
 async function request(url, options = {}) {
   const res = await fetch(`${BASE}${url}`, {
