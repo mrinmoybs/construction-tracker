@@ -15,7 +15,6 @@
     "express": "^4.21.0"
   },
   "devDependencies": {
-    "better-sqlite3": "^13.0.1",
     "prisma": "^5.22.0",
     "ssh2": "^1.17.0"
   }
